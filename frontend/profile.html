@@ -82,9 +82,10 @@
   if (!token) window.location.href = "login.html";
   document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "dark");
 
-  const API = window.location.hostname === "localhost"
-    ? "https://livepulse-9i83.onrender.com"
-    : window.location.origin;
+  // ── API Base URL ─
+const API = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+  ? "http://localhost:5000"
+  : window.location.origin;
 
   function showToast(msg, type="success") {
     const t = document.getElementById("toast");

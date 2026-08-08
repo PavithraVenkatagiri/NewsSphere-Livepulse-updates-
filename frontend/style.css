@@ -454,3 +454,198 @@ button { font-family: var(--fb); }
   .profile-stats { gap: 16px; }
   .profile-wrap { padding: 12px; }
 }
+
+/* ═══ ENHANCED ANIMATIONS ═════════════════════ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+}
+
+.update-card {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.new-card {
+  animation: slideIn 0.4s ease, pulseGlow 2s ease-out !important;
+  box-shadow: 0 0 20px rgba(59, 130, 246, 0.4);
+}
+
+/* ═══ ENHANCED HOVER EFFECTS ══════════════════ */
+.update-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.update-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: left 0.5s;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.update-card:hover::before {
+  left: 100%;
+}
+
+/* ═══ IMPROVED CARD STYLING ═══════════════════ */
+.update-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(59, 130, 246, 0.15);
+  border-color: var(--blue);
+}
+
+.card-img-wrap img {
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.update-card:hover img {
+  transform: scale(1.08);
+}
+
+/* ═══ ENHANCED BUTTONS ════════════════════════ */
+.bookmark-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.bookmark-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 0; height: 0;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.bookmark-btn:hover::before {
+  width: 100px;
+  height: 100px;
+}
+
+.load-more-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.load-more-btn::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.5s;
+}
+
+.load-more-btn:hover::after {
+  left: 100%;
+}
+
+/* ═══ IMPROVED FORM STYLING ═══════════════════ */
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 4px var(--blue-dim);
+  transform: translateY(-1px);
+  transition: all 0.2s;
+}
+
+/* ═══ SEARCH INPUT ENHANCEMENT ════════════════ */
+.search-wrap input:focus {
+  box-shadow: 0 0 0 3px var(--blue-dim);
+  transform: translateY(-1px);
+}
+
+/* ═══ ENHANCED LIVE BADGE ════════════════════ */
+.live-badge {
+  position: relative;
+  transition: all 0.3s;
+}
+
+.live-badge.live-flash {
+  animation: liveBounce 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  box-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+}
+
+@keyframes liveBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* ═══ RETRY BUTTON ════════════════════════════ */
+.retry-btn {
+  transition: all 0.2s;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.2);
+}
+
+.retry-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+}
+
+/* ═══ IMPROVED TOAST ══════════════════════════ */
+.toast {
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  animation: toastSlide 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes toastSlide {
+  from { 
+    opacity: 0; 
+    transform: translateY(16px) translateX(20px);
+  }
+  to { 
+    opacity: 1; 
+    transform: translateY(0) translateX(0);
+  }
+}
+
+/* ═══ SMOOTH SCROLLING ════════════════════════ */
+.feed, .sidebar, .trending-panel {
+  scroll-behavior: smooth;
+}
+
+/* ═══ ACCESSIBILITY ═══════════════════════════ */
+button:focus,
+a:focus,
+input:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+button:focus:not(:focus-visible),
+a:focus:not(:focus-visible),
+input:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* ═══ BETTER MOBILE OPTIMIZATIONS ═════════════ */
+@media (max-width: 768px) {
+  .update-card {
+    animation: fadeInUp 0.3s ease-out;
+  }
+  
+  .update-card:hover {
+    transform: translateY(-2px);
+  }
+  
+  .card-img-wrap img {
+    height: 160px;
+  }
+}

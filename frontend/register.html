@@ -66,9 +66,10 @@
 <script>
   document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "dark");
 
-  const API = window.location.hostname === "localhost"
-    ? "http://localhost:5000"
-    : window.location.origin;
+  // ── API Base URL ─
+const API = window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+  ? "http://localhost:5000"
+  : window.location.origin;
 
   function showToast(msg, type="success") {
     const t = document.getElementById("toast");

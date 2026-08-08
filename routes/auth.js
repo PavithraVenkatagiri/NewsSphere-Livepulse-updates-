@@ -40,9 +40,11 @@ router.post("/login", async (req, res) => {
       { expiresIn: "7d" }
     );
     res.json({ token, interest: user.interest, username: user.username, message: "Login successful!" });
-  } catch (err) {
-    res.status(500).json({ message: "Server error. Please try again." });
-  }
+  }catch (err) {
+  console.log('Login Error:', err.message);
+  console.log('Full Error:', err);
+  res.status(500).json({ message: err.message || "Server error" });
+}
 });
 
 // GET /profile
